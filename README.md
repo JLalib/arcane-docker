@@ -36,13 +36,22 @@ Crea un archivo `docker-compose.yml` con el siguiente contenido:
 version: '3.8'
 services:
   arcane:
-    image: jlalib/docker-arcane:latest
+    image: ghcr.io/getarcaneapp/manager:latest
     container_name: arcane
-    restart: unless-stopped
     ports:
-      - "8080:8080"
+      - '3552:3552'
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - arcane-data:/app/data
+    environment:
+      - ENCRYPTION_KEY=your-32-char-encryption-key
+      - JWT_SECRET=your-jwt-secret
+      - TZ=UTC
+    cgroup: host
+    restart: unless-stopped
+
+volumes:
+  arcane-data:
 ```
 
 Luego, inicia el servicio:
@@ -51,7 +60,7 @@ Luego, inicia el servicio:
 docker compose up -d
 ```
 
-Espera a que el contenedor se inicialice y luego abre tu navegador en `http://tu-servidor:8080` para acceder a la interfaz de Arcane.
+Espera a que el contenedor se inicialice y luego abre tu navegador en `http://tu-servidor:3552` para acceder a la interfaz de Arcane.
 
 ## ⚙️ Configuración
 
@@ -64,7 +73,7 @@ Si necesitas personalizar el puerto, modifica la sección `ports` en el `docker-
 1. Asegúrate de tener Docker y Docker Compose instalados en tu sistema.
 2. Crea un directorio para el proyecto y coloca allí el archivo `docker-compose.yml`.
 3. Ejecuta `docker compose up -d` para iniciar el contenedor.
-4. Abre tu navegador y navega a `http://localhost:8080` (o la IP de tu servidor y puerto configurado).
+4. Abre tu navegador y navega a `http://localhost:3552` (o la IP de tu servidor y puerto configurado).
 5. ¡Disfruta de la interfaz minimalista de Arcane para gestionar tu entorno Docker!
 
 ## 💡 Casos de uso
@@ -82,7 +91,7 @@ Si deseas acceder a Arcane desde fuera de tu red local de forma segura, puedes u
 ### Configuración Caddyfile (ejemplo)
 ```caddy
 arcane.tudominio.com {
-    reverse_proxy localhost:8080
+    reverse_proxy localhost:3552
     encode gzip
 }
 ```
