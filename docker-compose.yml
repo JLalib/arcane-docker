@@ -1,13 +1,18 @@
-# Docker-compose file for Arcane (placeholder)
-# Extracted from blog post: https://genbyte.blogspot.com/2025/10/arcane-en-docker-la-interfaz.html
-# Since no specific docker-compose was provided in the post, this is a minimal example.
-version: '3.8'
 services:
   arcane:
-    image: jlalib/docker-arcane:latest
+    image: ghcr.io/getarcaneapp/manager:latest
     container_name: arcane
-    restart: unless-stopped
     ports:
-      - "8080:8080"
+      - '3552:3552'
     volumes:
-      - /var/run/docker.sock:/var/run/docker.sock:ro
+      - /var/run/docker.sock:/var/run/docker.sock
+      - arcane-data:/app/data
+    environment:
+      - ENCRYPTION_KEY=your-32-char-encryption-key
+      - JWT_SECRET=your-jwt-secret
+      - TZ=UTC
+    cgroup: host
+    restart: unless-stopped
+
+volumes:
+  arcane-data:
