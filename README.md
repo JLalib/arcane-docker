@@ -1,8 +1,8 @@
 # 🐳 Arcane: Interfaz Minimalista para Docker: Reemplaza tu Panel de Control Docker
 
-[![GitHub](https://img.shields.io/badge/GitHub-Repositorio-blue)](https://github.com/JLalib/docker-arcane)
+[![GitHub](https://img.shields.io/badge/GitHub-Repositorio-blue)](https://github.com/JLalib/arcane-docker)
 [![Docker](https://img.shields.io/badge/Docker-Imagen-blue)](https://hub.docker.com/r/jlalib/docker-arcane)
-[![License](https://img.shields.io/badge/Licencia-MIT-green)](https://github.com/JLalib/docker-arcane/blob/main/LICENSE)
+[![License](https://img.shields.io/badge/Licencia-MIT-green)](https://github.com/JLalib/arcane-docker/blob/main/LICENSE)
 
 ## 📋 Descripción general
 
@@ -127,7 +127,7 @@ docker compose down -v  # Elimina contenedores, redes y volúmenes
 
 ## 📝 Licencia
 
-Este proyecto se basa en [Arcane](https://github.com/JLalib/docker-arcane) que está licenciado bajo la [MIT License](https://github.com/JLalib/docker-arcane/blob/main/LICENSE). La configuración y documentación proporcionada aquí está bajo la [MIT License](https://github.com/JLalib/arcanr-docker/blob/main/LICENSE).
+Este proyecto se basa en [Arcane](https://github.com/JLalib/docker-arcane) que está licenciado bajo la [MIT License](https://github.com/JLalib/docker-arcane/blob/main/LICENSE). La configuración y documentación proporcionada aquí está bajo la [MIT License](https://github.com/JLalib/arcane-docker/blob/main/LICENSE).
 
 ---
 
